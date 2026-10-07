@@ -5,7 +5,7 @@ const skills = [
   { name: "CSS3 / Tailwind", level: 80 },
   { name: "JavaScript", level: 65 },
   { name: "React", level: 65 },
-  { name: "Node.js", level: 50 },
+  { name: "Node.js", level: 65 },
 ];
 
 const technologies = [
@@ -16,10 +16,10 @@ const technologies = [
 
 const audiovisual = [
   "Captura de Foto", "Captura de Vídeo", "Iluminação", 
-  "Edição de Vídeo", "CapCut"
+  "Edição de Vídeo", "CapCut", "Edição de Fotos", "Desing"
 ];
 
-const learning = ["Python", "Java"];
+const learning = ["Python", "Java", "AI"];
 
 const Knowledge = () => {
   return (

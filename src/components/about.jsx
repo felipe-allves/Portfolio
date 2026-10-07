@@ -10,7 +10,7 @@ const features = [
   {
     icon: Lightbulb,
     title: "Autodidata",
-    description: "Aprendo constantemente novas tecnologias e metodologias.",
+    description: "Aprendo rápido novas tecnologias e metodologias.",
   },
   {
     icon: Video,
@@ -36,7 +36,7 @@ const About = () => {
           <p className="about-description">
             Desenvolvedor Web com sólida base em React, JavaScript e Node.js, 
             e experiência complementar em produção e edição audiovisual. 
-            Busco minha primeira oportunidade profissional para contribuir 
+            Busco uma oportunidade profissional para contribuir 
             com soluções técnicas criativas e multidisciplinares.
           </p>
         </motion.div>
@@ -50,9 +50,8 @@ const About = () => {
           className="about-education-wrapper"
         >
           <div className="about-education-badge">
-            <GraduationCap className="about-education-icon" />
             <span className="about-education-text">
-              Cursando 3º ano do Ensino Médio • Previsão: Dez/2026
+              Criação de sites • Desenvolvedor Web
             </span>
           </div>
         </motion.div>

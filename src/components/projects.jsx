@@ -7,6 +7,7 @@ const projects = [
     description: "Plataforma de análise de código JavaScript com gamificação. Sistema de pontos por análises e tracking de evolução.",
     tags: ["React", "Vite", "Node.js", "Express", "Google Gemini AI"],
     image: "/botanalyzer.png",
+    status: "finalizado",
     liveUrl: "https://botanalyzer.netlify.app",
     repoUrl: "https://github.com/felipe-allves/bot_analyzer",
   },
@@ -15,10 +16,32 @@ const projects = [
     description: "Gerador de paletas de cores harmoniosas para designers e desenvolvedores. Sistema de travamento de cor e exportação.",
     tags: ["React 19", "Vite", "Tailwind CSS", "Context API"],
     image: "/paletamestre.png",
+    status: "finalizado",
     liveUrl: "https://paletamestre.netlify.app",
     repoUrl: "https://github.com/felipe-allves/PaletaMestre",
   },
 ];
+
+const statusLabels = {
+  manutencao: "Manutenção",
+  finalizado: "Finalizado",
+  "em andamento": "Em andamento",
+};
+
+const statusColors = {
+  manutencao: { backgroundColor: "rgba(250, 204, 21, 0.14)", color: "#facc15", borderColor: "rgba(250, 204, 21, 0.45)" },
+  finalizado: { backgroundColor: "rgba(74, 222, 128, 0.14)", color: "#4ade80", borderColor: "rgba(74, 222, 128, 0.45)" },
+  "em andamento": { backgroundColor: "rgba(96, 165, 250, 0.14)", color: "#60a5fa", borderColor: "rgba(96, 165, 250, 0.45)" },
+};
+
+const normalizeStatus = (status = "") =>
+  status
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .toLowerCase()
+    .replace(/[_-]+/g, " ")
+    .replace(/\s+/g, " ");
 
 const Projects = () => {
   return (
@@ -40,7 +63,15 @@ const Projects = () => {
         </motion.div>
 
         <div className="projects-grid">
-          {projects.map((project, index) => (
+          {projects.map((project, index) => {
+            const status = normalizeStatus(project.status);
+            const statusColor = statusColors[status] ?? {
+              backgroundColor: "rgba(148, 163, 184, 0.14)",
+              color: "#cbd5e1",
+              borderColor: "rgba(148, 163, 184, 0.45)",
+            };
+
+            return (
             <motion.div
               key={project.title}
               initial={{ opacity: 0, y: 30 }}
@@ -59,9 +90,27 @@ const Projects = () => {
               </div>
               
               <div className="project-content">
-                <h3 className="project-title">
-                  {project.title}
-                </h3>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", marginBottom: "12px", flexWrap: "wrap" }}>
+                  <h3 className="project-title" style={{ margin: 0 }}>
+                    {project.title}
+                  </h3>
+                  <span
+                    style={{
+                      ...statusColor,
+                      padding: "5px 10px",
+                      border: `1px solid ${statusColor.borderColor}`,
+                      borderRadius: "999px",
+                      fontSize: "0.75rem",
+                      fontWeight: 600,
+                      lineHeight: 1.2,
+                      whiteSpace: "nowrap",
+                      display: "inline-flex",
+                      alignItems: "center",
+                    }}
+                  >
+                    {statusLabels[status] ?? project.status ?? "Status não definido"}
+                  </span>
+                </div>
                 <p className="project-description">
                   {project.description}
                 </p>
@@ -75,28 +124,33 @@ const Projects = () => {
                 </div>
 
                 <div className="project-links">
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="project-link"
-                  >
-                    <ExternalLink size={16} />
-                    Ver Site
-                  </a>
-                  <a
-                    href={project.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="project-link"
-                  >
-                    <Github size={16} />
-                    Código
-                  </a>
+                  {status !== "em andamento" && project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-link"
+                    >
+                      <ExternalLink size={16} />
+                      Ver Site
+                    </a>
+                  )}
+                  {project.repoUrl && (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-link"
+                    >
+                      <Github size={16} />
+                      {status === "em andamento" ? "Acompanhar no GitHub" : "Código"}
+                    </a>
+                  )}
                 </div>
               </div>
             </motion.div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
