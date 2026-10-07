@@ -20,6 +20,32 @@ const projects = [
     liveUrl: "https://paletamestre.netlify.app",
     repoUrl: "https://github.com/felipe-allves/PaletaMestre",
   },
+  {
+    title: "DoceDelicia",
+    description: "Site institucional da Doce Delícia, uma confeitaria artesanal fictícia com foco em apresentar produtos, especialidades, história e canais de contato",
+    tags: ["React JS", "CSS3", "HTML5", "Vite"],
+    image: "/docedelicia.png",
+    status: "finalizado",
+    liveUrl: "https://docedeliciaa.netlify.app",
+    repoUrl: "https://github.com/felipe-allves/DoceDelicia-Confeitaria-Artesanal-em-React",
+  },
+  {
+    title: "ShowLinks",
+    description: "Projeto feito para guardar links que muitas vezes quer reutilizar mas acaba perdendo ele, este projeto serve para guardar os links de uma forma onde não irá perder",
+    tags: ["React Native", "Expo"],
+    image: "/showlinks.png",
+    status: "Em andamento",
+    repoUrl: "https://github.com/felipe-allves/ShowLinks"
+  },
+  {
+    title: "CodeSmap",
+    description: "Aprenda e prático com o CodeSnap. O clique certo para dominar a programação",
+    tags: ["HTML", "CSS", "JavaScript"],
+    image: "/codesmap.png",
+    status: "Em andamento",
+    liveUrl: "https://codesmap.netlify.app",
+    repoUrl: "https://github.com/felipe-allves/CodeSnap#codesnap"
+  },
 ];
 
 const statusLabels = {
