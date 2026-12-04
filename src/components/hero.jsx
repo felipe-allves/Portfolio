@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { MessageCircle, FileText } from "lucide-react";
-import photo from "../assets/images/PhotoProfile.PNG"
+import photo from "../assets/images/PhotoProfile.jpeg"
 
 const Hero = () => {
   return (
